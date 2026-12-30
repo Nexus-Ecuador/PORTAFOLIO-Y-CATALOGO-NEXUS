@@ -9,262 +9,333 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&family=Montserrat:wght@700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #071526;
-      --surface: #1e293b;
+      --abyss: #071526;
+      --graphite: #1e293b;
+      --cyan: #00a8ff;
       --paper: #f4f7fa;
-      --accent: #00a8ff;
-      --text: #0f172a;
+      --ink: #0f172a;
       --muted: #475569;
-      --line: rgba(15, 23, 42, 0.12);
+      --border: rgba(15, 23, 42, 0.12);
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      font-family: 'Inter', sans-serif;
-      background: var(--paper);
-      color: var(--text);
-      line-height: 1.55;
-    }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Inter', sans-serif; background: var(--paper); color: var(--ink); line-height: 1.6; }
+
     header {
-      position: sticky; top: 0; z-index: 20;
-      background: rgba(7, 21, 38, 0.96);
-      color: #f4f7fa;
-      border-bottom: 1px solid rgba(0, 168, 255, 0.25);
+      position: sticky; top: 0; z-index: 30;
+      background: rgba(7, 21, 38, 0.96); backdrop-filter: blur(8px);
+      color: var(--paper); border-bottom: 1px solid rgba(0, 168, 255, 0.25);
     }
     .nav {
-      max-width: 1120px; margin: 0 auto; padding: 14px 20px;
+      max-width: 1160px; margin: 0 auto; padding: 14px 20px;
       display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
     }
-    .brand {
-      display: flex; align-items: center; gap: 10px;
-      font-family: 'Montserrat', sans-serif; font-weight: 800; letter-spacing: 0.04em;
-    }
-    .brand span {
-      display: block; font-family: 'JetBrains Mono', monospace; font-size: 11px;
-      font-weight: 500; color: var(--accent); letter-spacing: 0.08em;
-    }
-    .nav-links { display: flex; gap: 20px; font-size: 14px; }
-    .nav-links a { color: #cbd5e1; text-decoration: none; }
-    .nav-links a:hover { color: #fff; }
+    .brand { display: flex; align-items: center; gap: 12px; font-family: 'Montserrat', sans-serif; font-weight: 800; }
+    .brand small { display: block; font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--cyan); letter-spacing: 0.08em; }
+    .links { display: flex; gap: 20px; font-size: 14px; }
+    .links a { color: #cbd5e1; text-decoration: none; }
+    .links a:hover { color: #fff; }
+
     .btn {
-      display: inline-flex; align-items: center; gap: 8px;
-      background: var(--accent); color: #071526; font-weight: 600;
-      padding: 10px 16px; border-radius: 8px; text-decoration: none; border: 0; cursor: pointer; font-size: 14px;
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      background: var(--cyan); color: var(--abyss); font-weight: 600; font-size: 14px;
+      padding: 10px 16px; border-radius: 10px; border: 0; cursor: pointer; text-decoration: none;
     }
-    .btn-ghost {
-      background: transparent; color: #f4f7fa; border: 1px solid rgba(244, 247, 250, 0.25);
-    }
-    .wrap { max-width: 1120px; margin: 0 auto; padding: 36px 20px; }
+    .btn:hover { filter: brightness(1.06); }
+    .btn-dark { background: var(--abyss); color: #fff; }
+    .btn-outline { background: transparent; color: var(--ink); border: 1px solid var(--border); }
+    .btn-ghost { background: transparent; color: var(--paper); border: 1px solid rgba(244, 247, 250, 0.25); }
+
+    .wrap { max-width: 1160px; margin: 0 auto; padding: 36px 20px; }
     .hero {
-      background: var(--bg); color: #f4f7fa; border-radius: 16px; padding: 40px 32px;
-      border: 1px solid rgba(0, 168, 255, 0.25);
-      display: grid; grid-template-columns: 1.4fr 1fr; gap: 28px; align-items: center;
+      background: radial-gradient(circle at 85% 15%, rgba(0, 168, 255, 0.22), transparent 45%), var(--abyss);
+      color: var(--paper); border-radius: 20px; padding: 44px 36px;
+      display: grid; grid-template-columns: 1.35fr 0.9fr; gap: 28px; align-items: center;
     }
-    .tag {
-      font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--accent);
-      text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 10px;
-    }
-    h1 { font-family: 'Montserrat', sans-serif; font-size: clamp(28px, 4vw, 42px); line-height: 1.12; margin-bottom: 14px; }
-    .hero p { color: #cbd5e1; margin-bottom: 22px; max-width: 56ch; }
-    .cta-row { display: flex; gap: 12px; flex-wrap: wrap; }
-    .status-box {
-      background: var(--surface); border-radius: 12px; padding: 20px;
-      border: 1px solid rgba(255,255,255,0.08);
-    }
-    .status-box li { list-style: none; padding: 8px 0; border-bottom: 1px solid rgba(255,255,255,0.08); font-size: 14px; color: #e2e8f0; }
-    .status-box li:last-child { border-bottom: 0; }
-    .section-head {
-      display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; flex-wrap: wrap;
-      margin: 44px 0 20px;
-    }
-    h2 { font-family: 'Montserrat', sans-serif; font-size: 26px; }
-    .controls { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
-    .chip {
-      padding: 8px 14px; border-radius: 999px; border: 1px solid var(--line);
-      background: #fff; color: var(--text); cursor: pointer; font-size: 13px; font-weight: 500;
-    }
-    .chip.active { background: var(--bg); color: #fff; border-color: var(--bg); }
-    .search {
-      padding: 8px 14px; border-radius: 8px; border: 1px solid var(--line);
-      background: #fff; min-width: 220px; font-size: 13px;
-    }
-    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; }
-    .card {
-      background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 20px;
-      display: flex; flex-direction: column; justify-content: space-between; gap: 14px;
-    }
-    .sku { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--muted); }
-    .card h3 { font-family: 'Montserrat', sans-serif; font-size: 17px; margin: 4px 0 6px; }
+    .kicker { font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--cyan); letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 10px; }
+    h1 { font-family: 'Montserrat', sans-serif; font-size: clamp(30px, 4.2vw, 46px); line-height: 1.1; margin-bottom: 14px; }
+    .hero p { color: #cbd5e1; margin-bottom: 24px; max-width: 56ch; }
+    .actions { display: flex; gap: 12px; flex-wrap: wrap; }
+
+    .metrics { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    .metric { background: rgba(30, 41, 59, 0.85); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 14px; padding: 18px; }
+    .metric strong { display: block; font-family: 'Montserrat', sans-serif; font-size: 26px; color: #fff; }
+    .metric span { font-size: 12px; color: #94a3b8; }
+
+    .sec-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; flex-wrap: wrap; margin: 48px 0 20px; }
+    h2 { font-family: 'Montserrat', sans-serif; font-size: clamp(22px, 3vw, 30px); }
+    .toolbar { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    .chip { padding: 8px 14px; border-radius: 999px; border: 1px solid var(--border); background: #fff; color: var(--ink); font-size: 13px; font-weight: 500; cursor: pointer; }
+    .chip.active { background: var(--abyss); color: #fff; border-color: var(--abyss); }
+    .input, textarea, select { width: 100%; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--border); background: #fff; font-family: inherit; font-size: 14px; }
+    .search { width: 220px; }
+
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; }
+    .card { background: #fff; border: 1px solid var(--border); border-radius: 14px; padding: 22px; display: flex; flex-direction: column; justify-content: space-between; gap: 16px; }
+    .sku { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--cyan); }
+    .card h3 { font-family: 'Montserrat', sans-serif; font-size: 17px; margin: 6px 0; }
     .card p { font-size: 14px; color: var(--muted); }
-    .card-foot { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
-    .quote-bar {
-      margin-top: 36px; background: var(--bg); color: #f4f7fa; border-radius: 14px; padding: 24px;
-      display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap;
-    }
-    footer {
-      margin-top: 48px; background: var(--bg); color: #94a3b8; padding: 24px 20px; font-size: 13px;
-    }
-    .foot-inner {
-      max-width: 1120px; margin: 0 auto; display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; align-items: center;
-    }
-    @media (max-width: 820px) { .hero { grid-template-columns: 1fr; } }
+
+    .panel { background: #fff; border: 1px solid var(--border); border-radius: 16px; padding: 24px; }
+    .two-col { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 20px; }
+    .stars { color: #f59e0b; font-size: 15px; letter-spacing: 1px; }
+    .review-list { display: grid; gap: 12px; margin-bottom: 18px; }
+    .review { border: 1px solid var(--border); border-radius: 12px; padding: 14px; background: var(--paper); }
+    .review-top { display: flex; justify-content: space-between; gap: 8px; font-size: 13px; margin-bottom: 4px; }
+
+    .quote-box { margin-top: 24px; background: var(--abyss); color: var(--paper); border-radius: 18px; padding: 24px; display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; }
+    .table-wrap { overflow-x: auto; margin-top: 14px; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); }
+    th { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--muted); text-transform: uppercase; }
+
+    footer { margin-top: 52px; background: var(--abyss); color: #94a3b8; padding: 24px 20px; font-size: 13px; }
+    .foot { max-width: 1160px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; }
+    @media (max-width: 860px) { .hero, .two-col { grid-template-columns: 1fr; } .search { width: 100%; } }
   </style>
 </head>
 <body>
   <header>
     <div class="nav">
       <div class="brand">
-        <svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true">
-          <circle cx="16" cy="16" r="14" fill="none" stroke="#00a8ff" stroke-width="2.5"/>
-          <path d="M10 22V10l12 12V10" fill="none" stroke="#f4f7fa" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true">
+          <circle cx="17" cy="17" r="15" fill="none" stroke="#00a8ff" stroke-width="2.5"/>
+          <path d="M11 23V11l12 12V11" fill="none" stroke="#f4f7fa" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
         </svg>
-        <div>NEXUS <span>TECNOLOGÍA · REDES · SEGURIDAD</span></div>
+        <div>NEXUS<small>TECNOLOGÍA · REDES · AUTOMATIZACIÓN</small></div>
       </div>
-      <nav class="nav-links">
+      <nav class="links">
         <a href="#catalogo">Catálogo</a>
-        <a href="#alcance">Alcance</a>
-        <a href="#contacto">Contacto</a>
+        <a href="#resenas">Reseñas</a>
+        <a href="#registro">Registro Excel</a>
       </nav>
-      <a class="btn" href="https://wa.me/593983159281?text=Hola%20NEXUS%2C%20deseo%20cotizar%20un%20servicio%20t%C3%A9cnico." target="_blank" rel="noopener">
-        Cotizar · 0983159281
-      </a>
+      <a class="btn" href="https://wa.me/593983159281?text=Hola%20NEXUS%2C%20deseo%20cotizar%20un%20servicio%20t%C3%A9cnico." target="_blank" rel="noopener">Cotizar · 0983159281</a>
     </div>
   </header>
 
   <main class="wrap">
     <section class="hero">
       <div>
-        <div class="tag">Operación técnica en sitio</div>
-        <h1>Infraestructura de red, seguridad y automatización</h1>
-        <p>Implementación y soporte para negocios, hogares y entidades: cableado estructurado, sistemas CCTV/NVR, bases de datos, automatización de procesos y mantenimiento eléctrico.</p>
-        <div class="cta-row">
-          <a class="btn" href="https://wa.me/593983159281?text=Hola%20NEXUS%2C%20solicito%20asesor%C3%ADa%20t%C3%A9cnica." target="_blank" rel="noopener">
-            Solicitar cotización (0983159281)
-          </a>
-          <a class="btn btn-ghost" href="#catalogo">Ver catálogo</a>
+        <div class="kicker">Operación en campo · Sin local físico</div>
+        <h1>Infraestructura tecnológica, redes y seguridad a medida</h1>
+        <p>Implementamos redes LAN/Wi-Fi, cableado estructurado, CCTV IP/NVR, automatización de procesos, bases de datos, domótica y mantenimiento eléctrico para negocios y hogares.</p>
+        <div class="actions">
+          <a class="btn" href="https://wa.me/593983159281?text=Hola%20NEXUS%2C%20solicito%20asesor%C3%ADa%20t%C3%A9cnica." target="_blank" rel="noopener">Solicitar cotización (0983159281)</a>
+          <a class="btn btn-ghost" href="#catalogo">Explorar catálogo</a>
         </div>
       </div>
-      <ul class="status-box" id="alcance">
-        <li><strong>Redes y datos:</strong> LAN, Wi-Fi, cableado estructurado, monitoreo de tráfico.</li>
-        <li><strong>Seguridad electrónica:</strong> CCTV IP, NVR, alarmas, sensores y cercos eléctricos.</li>
-        <li><strong>Software y datos:</strong> sitios web, catálogos digitales, migración de Excel y BD.</li>
-        <li><strong>Domótica y eléctrico:</strong> portones automáticos, iluminación inteligente y tableros.</li>
-      </ul>
+      <div class="metrics">
+        <div class="metric"><strong id="visit-count">0</strong><span>Visitas registradas (navegador)</span></div>
+        <div class="metric"><strong id="avg-rating">4.9 ★</strong><span>Promedio de reseñas</span></div>
+        <div class="metric"><strong>24/7</strong><span>Monitoreo y soporte remoto</span></div>
+        <div class="metric"><strong>100%</strong><span>Enfoque técnico y rotulado</span></div>
+      </div>
     </section>
 
-    <div class="section-head" id="catalogo">
+    <div class="sec-head" id="catalogo">
       <div>
-        <div class="tag">Catálogo técnico</div>
-        <h2>Servicios y kits disponibles</h2>
+        <div class="kicker">Catálogo técnico</div>
+        <h2>Servicios y soluciones</h2>
       </div>
-      <div class="controls">
+      <div class="toolbar">
         <button class="chip active" data-cat="all">Todos</button>
         <button class="chip" data-cat="redes">Redes</button>
         <button class="chip" data-cat="seguridad">Seguridad</button>
         <button class="chip" data-cat="datos">Web y Datos</button>
         <button class="chip" data-cat="domotica">Domótica y Eléctrico</button>
-        <input class="search" id="search" type="search" placeholder="Buscar SKU o servicio..." />
+        <input class="input search" id="search" type="search" placeholder="Buscar SKU o servicio..." />
       </div>
     </div>
 
     <div class="grid" id="grid"></div>
 
-    <section class="quote-bar" id="contacto">
+    <section class="quote-box">
       <div>
-        <div class="tag">Selección para cotización</div>
-        <h3 id="quote-summary" style="font-family:'Montserrat',sans-serif;font-size:18px;">Sin partidas seleccionadas</h3>
+        <div class="kicker">Cotización rápida</div>
+        <h3 id="quote-text" style="font-family:'Montserrat',sans-serif;font-size:18px;">Selecciona servicios para armar tu solicitud</h3>
       </div>
-      <div class="cta-row">
+      <div class="actions">
         <button class="btn btn-ghost" id="clear-quote" type="button">Limpiar</button>
-        <a class="btn" id="send-quote" href="https://wa.me/593983159281" target="_blank" rel="noopener">
-          Enviar por WhatsApp · 0983159281
-        </a>
+        <a class="btn" id="send-quote" href="https://wa.me/593983159281" target="_blank" rel="noopener">Enviar por WhatsApp · 0983159281</a>
+      </div>
+    </section>
+
+    <div class="sec-head" id="resenas">
+      <div>
+        <div class="kicker">Experiencia de clientes</div>
+        <h2>Valoraciones y comentarios</h2>
+      </div>
+    </div>
+
+    <section class="two-col">
+      <div class="panel">
+        <div class="review-list" id="review-list"></div>
+      </div>
+      <form class="panel" id="review-form" style="display:grid;gap:12px;">
+        <h3 style="font-family:'Montserrat',sans-serif;font-size:17px;">Dejar un comentario</h3>
+        <input class="input" id="rev-name" type="text" placeholder="Nombre o empresa" required />
+        <select id="rev-stars">
+          <option value="5">★★★★★ (5/5)</option>
+          <option value="4">★★★★☆ (4/5)</option>
+          <option value="3">★★★☆☆ (3/5)</option>
+        </select>
+        <textarea id="rev-comment" rows="3" placeholder="Describe el trabajo realizado..." required></textarea>
+        <button class="btn btn-dark" type="submit">Publicar reseña</button>
+      </form>
+    </section>
+
+    <div class="sec-head" id="registro">
+      <div>
+        <div class="kicker">Base exportable</div>
+        <h2>Registro de visitantes y solicitudes (CSV / Excel)</h2>
+      </div>
+      <button class="btn btn-dark" id="export-csv" type="button">Descargar Excel (.CSV)</button>
+    </div>
+
+    <section class="panel">
+      <form id="lead-form" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;">
+        <input class="input" id="lead-name" type="text" placeholder="Visitante / Empresa" required />
+        <input class="input" id="lead-service" type="text" placeholder="Servicio de interés" required />
+        <input class="input" id="lead-note" type="text" placeholder="Ciudad o referencia" />
+        <button class="btn" type="submit">Guardar registro</button>
+      </form>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Fecha</th><th>Visitante</th><th>Servicio</th><th>Referencia</th></tr></thead>
+          <tbody id="lead-rows"></tbody>
+        </table>
       </div>
     </section>
   </main>
 
   <footer>
-    <div class="foot-inner">
-      <div>NEXUS · Operación en campo y soporte remoto</div>
-      <a class="btn" href="https://wa.me/593983159281" target="_blank" rel="noopener">Contacto directo: 0983159281</a>
+    <div class="foot">
+      <div>NEXUS · Soluciones tecnológicas y operación en campo</div>
+      <a class="btn" href="https://wa.me/593983159281" target="_blank" rel="noopener">Contacto directo · 0983159281</a>
     </div>
   </footer>
 
   <script>
-    const ITEMS = [
-      { sku: 'NET-LAN', cat: 'redes', title: 'Redes LAN, Wi-Fi y cableado estructurado', desc: 'Puntos de red certificados, racks rotulados, mantenimiento y monitoreo de tráfico.' },
-      { sku: 'SEC-CCTV', cat: 'seguridad', title: 'CCTV IP, NVR y alarmas', desc: 'Cámaras, grabadores, sensores de movimiento/apertura/clima y cercos eléctricos.' },
-      { sku: 'WEB-BD', cat: 'datos', title: 'Sitios web, catálogos y bases de datos', desc: 'Sistemas web para negocios, organización de información y migración desde Excel.' },
-      { sku: 'AUTO-OPS', cat: 'datos', title: 'Automatización de procesos', desc: 'Asesoría, flujos operativos y tableros para reducir tareas manuales.' },
-      { sku: 'DOM-PORT', cat: 'domotica', title: 'Portones e iluminación inteligente', desc: 'Automatización de accesos, escenas y control domótico para hogares y empresas.' },
-      { sku: 'ELC-SITE', cat: 'domotica', title: 'Mantenimiento eléctrico en sitio', desc: 'Reparaciones, balanceo, protecciones y revisiones preventivas.' }
+    const SERVICES = [
+      { sku: 'NET-01', cat: 'redes', title: 'Redes LAN, Wi-Fi y cableado estructurado', desc: 'Puntos de red, racks rotulados, mantenimiento y monitoreo de tráfico.' },
+      { sku: 'SEC-02', cat: 'seguridad', title: 'CCTV IP, NVR y alarmas', desc: 'Cámaras, grabadores, sensores de movimiento/apertura/clima y cercos eléctricos.' },
+      { sku: 'DAT-03', cat: 'datos', title: 'Sitios web, catálogos y bases de datos', desc: 'Sistemas web para negocios, organización de datos y migraciones desde Excel.' },
+      { sku: 'OPS-04', cat: 'datos', title: 'Automatización de procesos', desc: 'Asesoría, flujos operativos y tableros para reducir tareas manuales.' },
+      { sku: 'DOM-05', cat: 'domotica', title: 'Portones e iluminación inteligente', desc: 'Automatización de accesos, escenas y control domótico en hogares y empresas.' },
+      { sku: 'ELC-06', cat: 'domotica', title: 'Mantenimiento eléctrico en sitio', desc: 'Reparaciones, tableros, protecciones y revisiones preventivas.' }
     ];
+
+    const KEY_VISITS = 'nexus_visits_v1';
+    const KEY_REVIEWS = 'nexus_reviews_v1';
+    const KEY_LEADS = 'nexus_leads_v1';
+
+    const visits = (Number(localStorage.getItem(KEY_VISITS)) || 0) + 1;
+    localStorage.setItem(KEY_VISITS, String(visits));
+    document.getElementById('visit-count').textContent = visits;
+
     const selected = new Set();
     let activeCat = 'all';
-    const grid = document.getElementById('grid');
-    const search = document.getElementById('search');
-    const summary = document.getElementById('quote-summary');
-    const sendLink = document.getElementById('send-quote');
 
-    function updateQuote() {
-      const list = [...selected];
-      if (!list.length) {
-        summary.textContent = 'Sin partidas seleccionadas';
-        sendLink.href = 'https://wa.me/593983159281?text=' + encodeURIComponent('Hola NEXUS, deseo cotizar servicios tecnológicos.');
-        return;
-      }
-      summary.textContent = 'Partidas (' + list.length + '): ' + list.join(', ');
-      const msg = 'Hola NEXUS, deseo cotizar: ' + list.join(', ');
-      sendLink.href = 'https://wa.me/593983159281?text=' + encodeURIComponent(msg);
-    }
-
-    function render() {
-      const q = search.value.trim().toLowerCase();
-      const filtered = ITEMS.filter(i =>
-        (activeCat === 'all' || i.cat === activeCat) &&
-        (!q || i.title.toLowerCase().includes(q) || i.sku.toLowerCase().includes(q) || i.desc.toLowerCase().includes(q))
-      );
-      grid.innerHTML = filtered.map(i => {
-        const active = selected.has(i.sku);
-        return `<article class="card">
-          <div>
-            <div class="sku">${i.sku}</div>
-            <h3>${i.title}</h3>
-            <p>${i.desc}</p>
-          </div>
-          <div class="card-foot">
-            <button class="chip ${active ? 'active' : ''}" data-sku="${i.sku}">${active ? 'Agregado' : 'Agregar'}</button>
-          </div>
-        </article>`;
+    function renderServices() {
+      const q = document.getElementById('search').value.trim().toLowerCase();
+      const list = SERVICES.filter(s => (activeCat === 'all' || s.cat === activeCat) &&
+        (!q || s.title.toLowerCase().includes(q) || s.sku.toLowerCase().includes(q) || s.desc.toLowerCase().includes(q)));
+      document.getElementById('grid').innerHTML = list.map(s => {
+        const active = selected.has(s.sku);
+        return `<article class="card"><div><div class="sku">${s.sku}</div><h3>${s.title}</h3><p>${s.desc}</p></div>
+          <button class="chip ${active ? 'active' : ''}" data-sku="${s.sku}">${active ? 'Seleccionado' : 'Agregar a cotización'}</button></article>`;
       }).join('');
     }
 
-    document.querySelectorAll('.chip[data-cat]').forEach(btn => {
-      btn.addEventListener('click', () => {
-        document.querySelectorAll('.chip[data-cat]').forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
-        activeCat = btn.dataset.cat;
-        render();
-      });
-    });
+    function renderQuote() {
+      const items = [...selected];
+      const text = document.getElementById('quote-text');
+      const link = document.getElementById('send-quote');
+      if (!items.length) {
+        text.textContent = 'Selecciona servicios para armar tu solicitud';
+        link.href = 'https://wa.me/593983159281?text=' + encodeURIComponent('Hola NEXUS, deseo cotizar servicios tecnológicos.');
+        return;
+      }
+      text.textContent = 'Seleccionados (' + items.length + '): ' + items.join(', ');
+      link.href = 'https://wa.me/593983159281?text=' + encodeURIComponent('Hola NEXUS, deseo cotizar: ' + items.join(', '));
+    }
 
-    grid.addEventListener('click', e => {
+    const defaultReviews = [
+      { name: 'Cooperativa Costa Sur', stars: 5, comment: 'Orden en el rack, cableado rotulado y entrega puntual.' },
+      { name: 'Residencial Altos', stars: 5, comment: 'Portón automático y cámaras IP funcionando sin cortes.' }
+    ];
+    let reviews = JSON.parse(localStorage.getItem(KEY_REVIEWS) || 'null') || defaultReviews;
+
+    function renderReviews() {
+      const avg = (reviews.reduce((a, r) => a + Number(r.stars), 0) / reviews.length).toFixed(1);
+      document.getElementById('avg-rating').textContent = avg + ' ★';
+      document.getElementById('review-list').innerHTML = reviews.map(r => `
+        <div class="review">
+          <div class="review-top"><strong>${r.name}</strong><span class="stars">${'★'.repeat(r.stars)}${'☆'.repeat(5 - r.stars)}</span></div>
+          <p style="font-size:14px;color:var(--muted);">${r.comment}</p>
+        </div>`).join('');
+    }
+
+    let leads = JSON.parse(localStorage.getItem(KEY_LEADS) || '[]');
+    function renderLeads() {
+      document.getElementById('lead-rows').innerHTML = leads.map(l =>
+        `<tr><td>${l.date}</td><td>${l.name}</td><td>${l.service}</td><td>${l.note || '-'}</td></tr>`).join('') ||
+        '<tr><td colspan="4" style="color:var(--muted);">Aún no hay registros guardados en este navegador.</td></tr>';
+    }
+
+    document.querySelectorAll('.chip[data-cat]').forEach(btn => btn.addEventListener('click', () => {
+      document.querySelectorAll('.chip[data-cat]').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      activeCat = btn.dataset.cat;
+      renderServices();
+    }));
+
+    document.getElementById('grid').addEventListener('click', e => {
       const btn = e.target.closest('button[data-sku]');
       if (!btn) return;
-      const sku = btn.dataset.sku;
-      selected.has(sku) ? selected.delete(sku) : selected.add(sku);
-      render();
-      updateQuote();
+      selected.has(btn.dataset.sku) ? selected.delete(btn.dataset.sku) : selected.add(btn.dataset.sku);
+      renderServices(); renderQuote();
     });
 
-    document.getElementById('clear-quote').addEventListener('click', () => {
-      selected.clear();
-      render();
-      updateQuote();
+    document.getElementById('clear-quote').addEventListener('click', () => { selected.clear(); renderServices(); renderQuote(); });
+    document.getElementById('search').addEventListener('input', renderServices);
+
+    document.getElementById('review-form').addEventListener('submit', e => {
+      e.preventDefault();
+      reviews.unshift({
+        name: document.getElementById('rev-name').value.trim(),
+        stars: Number(document.getElementById('rev-stars').value),
+        comment: document.getElementById('rev-comment').value.trim()
+      });
+      localStorage.setItem(KEY_REVIEWS, JSON.stringify(reviews));
+      e.target.reset();
+      renderReviews();
     });
 
-    search.addEventListener('input', render);
-    render();
-    updateQuote();
+    document.getElementById('lead-form').addEventListener('submit', e => {
+      e.preventDefault();
+      leads.unshift({
+        date: new Date().toLocaleDateString('es-EC'),
+        name: document.getElementById('lead-name').value.trim(),
+        service: document.getElementById('lead-service').value.trim(),
+        note: document.getElementById('lead-note').value.trim()
+      });
+      localStorage.setItem(KEY_LEADS, JSON.stringify(leads));
+      e.target.reset();
+      renderLeads();
+    });
+
+    document.getElementById('export-csv').addEventListener('click', () => {
+      const rows = [['Fecha', 'Visitante', 'Servicio', 'Referencia'], ...leads.map(l => [l.date, l.name, l.service, l.note || ''])];
+      const csv = rows.map(r => r.map(v => `"${String(v).replace(/"/g, '""')}"`).join(',')).join('\n');
+      const blob = new Blob(['\ufeff' + csv], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url; a.download = 'nexus_visitantes.csv'; a.click();
+      URL.revokeObjectURL(url);
+    });
+
+    renderServices(); renderQuote(); renderReviews(); renderLeads();
   </script>
 </body>
 </html>
