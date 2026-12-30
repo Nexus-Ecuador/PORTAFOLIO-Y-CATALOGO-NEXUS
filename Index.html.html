@@ -1,0 +1,989 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NEXUS — Soluciones Tecnológicas y Servicios Generales</title>
+
+  <!-- Tipografías corporativas: Montserrat, Inter, JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Montserrat:wght@600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Tailwind CSS CDN para diseño adaptable y utilidades -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            abisal: '#071526',
+            grafito: '#1E293B',
+            cian: '#00A8FF',
+            tecnico: '#F4F7FA',
+          },
+          fontFamily: {
+            heading: ['Montserrat', 'sans-serif'],
+            sans: ['Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* Superficies CSS técnicas sin imágenes rasterizadas */
+    .surface-grid {
+      background-color: #071526;
+      background-image:
+        radial-gradient(circle at 82% 24%, rgba(0, 168, 255, 0.16), transparent 46%),
+        linear-gradient(to right, rgba(0, 168, 255, 0.08) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(0, 168, 255, 0.08) 1px, transparent 1px);
+      background-size: 100% 100%, 44px 44px, 44px 44px;
+    }
+
+    .surface-blueprint {
+      background-image:
+        linear-gradient(to right, rgba(30, 41, 59, 0.05) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(30, 41, 59, 0.05) 1px, transparent 1px);
+      background-size: 28px 28px;
+    }
+
+    .glass-panel {
+      background: rgba(12, 29, 49, 0.78);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(0, 168, 255, 0.24);
+    }
+
+    /* Transiciones suaves para cajón lateral */
+    .drawer-backdrop {
+      transition: opacity 0.22s ease;
+    }
+    .drawer-panel {
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+  </style>
+</head>
+
+<body class="bg-tecnico text-grafito font-sans antialiased selection:bg-cian/20 selection:text-abisal">
+  <!-- (1) Barra superior fija con emblema geométrico, anclas y cotización rápida -->
+  <header class="sticky top-0 z-40 bg-abisal/95 backdrop-blur-md border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+      <a href="#inicio" class="flex items-center gap-3 shrink-0 group" aria-label="Inicio NEXUS">
+        <!-- Emblema geométrico SVG limpio -->
+        <svg class="w-9 h-9" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <rect x="2" y="2" width="36" height="36" rx="9" fill="#0D223A" stroke="#00A8FF" stroke-width="1.75" />
+          <path d="M11 28V12L25 28V12" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M25 12C30.2 12 33 15.2 33 20C33 24.8 30.2 28 25 28" stroke="#00A8FF" stroke-width="2.2" stroke-linecap="round" />
+          <circle cx="11" cy="12" r="2" fill="#00A8FF" />
+        </svg>
+        <div class="leading-tight">
+          <span class="font-heading font-bold text-white tracking-wider text-base block">NEXUS</span>
+          <span class="font-mono text-[10px] text-cian tracking-widest uppercase hidden sm:block">
+            Soluciones y Servicios
+          </span>
+        </div>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-200">
+        <a href="#servicios" class="hover:text-cian transition-colors">Servicios</a>
+        <a href="#catalogo" class="hover:text-cian transition-colors">Catálogo</a>
+        <a href="#sector-publico" class="hover:text-cian transition-colors">Sector Público / RUC</a>
+        <a href="#generador-whatsapp" class="hover:text-cian transition-colors">Enlace y Portafolio</a>
+      </nav>
+
+      <div class="flex items-center gap-2.5">
+        <button
+          id="open-drawer-btn"
+          type="button"
+          class="relative inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-cian text-abisal font-semibold text-xs sm:text-sm hover:bg-sky-300 transition-colors cursor-pointer"
+        >
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+          </svg>
+          <span>Cotización</span>
+          <span
+            id="quote-count-badge"
+            class="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full bg-abisal text-white font-mono text-[11px]"
+          >
+            0
+          </span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- (2) Hero: Operación en sitio, enlaces de portafolio y constructor rápido de cotización -->
+    <section id="inicio" class="surface-grid text-white border-b border-white/10">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 lg:py-20 grid lg:grid-cols-12 gap-10 items-center">
+        <div class="lg:col-span-7 space-y-6">
+          <div class="inline-flex flex-wrap items-center gap-2">
+            <span class="px-3 py-1 rounded-full bg-cian/15 border border-cian/40 text-cian font-mono text-xs uppercase tracking-wider">
+              Operación 100% en sitio · Sin local comercial
+            </span>
+            <span class="px-3 py-1 rounded-full bg-white/5 border border-white/15 text-slate-200 font-mono text-xs">
+              RUC · Entidades Públicas
+            </span>
+          </div>
+
+          <h1 class="font-heading font-bold text-3xl sm:text-5xl leading-[1.12] tracking-tight">
+            NEXUS — Soluciones Tecnológicas y Servicios Generales
+          </h1>
+
+          <p class="text-slate-300 text-base sm:text-lg leading-relaxed max-w-2xl">
+            Despliegue técnico directo en campo para redes, cableado estructurado, mantenimiento eléctrico,
+            limpieza institucional y automatización. Coordinación ágil por WhatsApp, actas verificables y
+            catálogo listo para compras públicas.
+          </p>
+
+          <div class="flex flex-wrap items-center gap-3 pt-1">
+            <a
+              href="#catalogo"
+              class="inline-flex items-center gap-2 px-5 py-3 rounded-lg bg-cian text-abisal font-semibold text-sm hover:bg-sky-300 transition-colors"
+            >
+              <span>Explorar catálogo</span>
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <path d="M5 12h14M13 5l7 7-7 7" />
+              </svg>
+            </a>
+            <a
+              href="#generador-whatsapp"
+              class="inline-flex items-center gap-2 px-5 py-3 rounded-lg bg-white/10 border border-white/20 text-white font-medium text-sm hover:bg-white/15 transition-colors"
+            >
+              <span>Generar enlace WhatsApp</span>
+            </a>
+            <button
+              id="copy-portfolio-link-btn"
+              type="button"
+              class="inline-flex items-center gap-2 px-4 py-3 rounded-lg text-cian font-mono text-xs hover:bg-cian/10 transition-colors cursor-pointer"
+            >
+              <span>Copiar resumen de portafolio</span>
+            </button>
+          </div>
+
+          <div class="grid grid-cols-3 gap-4 pt-4 border-t border-white/10 max-w-xl">
+            <div>
+              <div class="font-heading font-bold text-xl sm:text-2xl text-white">En Campo</div>
+              <div class="text-xs text-slate-400">Cuadrillas con respaldo técnico</div>
+            </div>
+            <div>
+              <div class="font-heading font-bold text-xl sm:text-2xl text-cian">WhatsApp</div>
+              <div class="text-xs text-slate-400">Cotización y levantamiento</div>
+            </div>
+            <div>
+              <div class="font-heading font-bold text-xl sm:text-2xl text-white">Trazable</div>
+              <div class="text-xs text-slate-400">Actas, etiquetas y RUC</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Constructor rápido de cotización en sitio -->
+        <div class="lg:col-span-5">
+          <div class="glass-panel rounded-2xl p-6 space-y-5">
+            <div class="flex items-center justify-between border-b border-white/10 pb-3">
+              <div>
+                <p class="font-mono text-xs text-cian uppercase tracking-wider">Cotizador Express</p>
+                <h2 class="font-heading font-bold text-lg text-white">Solicitud de visita o partida</h2>
+              </div>
+              <svg class="w-6 h-6 text-cian" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" />
+              </svg>
+            </div>
+
+            <form id="quick-quote-form" class="space-y-4">
+              <div>
+                <label for="quick-service" class="block text-xs font-mono text-slate-300 mb-1.5">
+                  Línea principal
+                </label>
+                <select
+                  id="quick-service"
+                  class="w-full rounded-lg bg-abisal border border-white/15 px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-cian"
+                >
+                  <option value="Redes y Cableado Estructurado">Redes y Cableado Estructurado</option>
+                  <option value="Mantenimiento Eléctrico en Sitio">Mantenimiento Eléctrico en Sitio</option>
+                  <option value="Limpieza Institucional y Edificios">Limpieza Institucional y Edificios</option>
+                  <option value="Automatización y Domótica">Automatización y Domótica</option>
+                </select>
+              </div>
+
+              <div class="grid sm:grid-cols-2 gap-3">
+                <div>
+                  <label for="quick-entity" class="block text-xs font-mono text-slate-300 mb-1.5">
+                    Entidad / Cliente
+                  </label>
+                  <input
+                    id="quick-entity"
+                    type="text"
+                    placeholder="Ej. Dirección de Compras"
+                    class="w-full rounded-lg bg-abisal border border-white/15 px-3.5 py-2.5 text-sm text-white placeholder:text-slate-500 focus:outline-none focus:border-cian"
+                  />
+                </div>
+                <div>
+                  <label for="quick-ruc" class="block text-xs font-mono text-slate-300 mb-1.5">
+                    RUC / Referencia
+                  </label>
+                  <input
+                    id="quick-ruc"
+                    type="text"
+                    placeholder="Ej. 1790012345001"
+                    class="w-full rounded-lg bg-abisal border border-white/15 px-3.5 py-2.5 text-sm text-white placeholder:text-slate-500 focus:outline-none focus:border-cian"
+                  />
+                </div>
+              </div>
+
+              <div>
+                <label for="quick-notes" class="block text-xs font-mono text-slate-300 mb-1.5">
+                  Ubicación y alcance breve
+                </label>
+                <textarea
+                  id="quick-notes"
+                  rows="2"
+                  placeholder="Puntos de red, tableros, m² de limpieza o kits requeridos..."
+                  class="w-full rounded-lg bg-abisal border border-white/15 px-3.5 py-2.5 text-sm text-white placeholder:text-slate-500 focus:outline-none focus:border-cian"
+                ></textarea>
+              </div>
+
+              <button
+                type="submit"
+                class="w-full inline-flex items-center justify-center gap-2 px-4 py-3 rounded-lg bg-cian text-abisal font-semibold text-sm hover:bg-sky-300 transition-colors cursor-pointer"
+              >
+                <span>Enviar solicitud por WhatsApp</span>
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- (3) Servicios: 4 pilares operativos -->
+    <section id="servicios" class="py-16 lg:py-20 surface-blueprint">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-3xl mb-12">
+          <span class="font-mono text-xs text-cian uppercase tracking-widest bg-abisal text-white px-3 py-1 rounded-md">
+            Servicios en Sitio
+          </span>
+          <h2 class="font-heading font-bold text-2xl sm:text-4xl text-abisal mt-4">
+            Alcance técnico y operativo sin cabos sueltos
+          </h2>
+          <p class="text-slate-600 mt-3 text-base">
+            Cada intervención se coordina remotamente y se ejecuta en el inmueble con rotulado, protocolos de seguridad
+            y entrega documentada.
+          </p>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-6">
+          <!-- Servicio 1 -->
+          <article class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-4">
+                <div class="w-11 h-11 rounded-xl bg-abisal text-cian flex items-center justify-center">
+                  <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="4" y="4" width="16" height="6" rx="1.5" />
+                    <rect x="4" y="14" width="16" height="6" rx="1.5" />
+                    <path d="M8 7h.01M8 17h.01M12 10v4" />
+                  </svg>
+                </div>
+                <span class="font-mono text-xs text-grafito bg-tecnico px-2.5 py-1 rounded-md border border-slate-200">
+                  SRV-RED
+                </span>
+              </div>
+              <h3 class="font-heading font-bold text-xl text-abisal">Redes y Cableado Estructurado</h3>
+              <p class="text-slate-600 text-sm mt-2 leading-relaxed">
+                Diseño, tendido Cat6/Cat6A, patch panels, racks ordenados, certificación de puntos y etiquetado para
+                oficinas y sedes institucionales.
+              </p>
+            </div>
+            <div class="mt-5 pt-4 border-t border-slate-100 flex items-center justify-between text-xs font-mono text-slate-500">
+              <span>Plano + pruebas de continuidad</span>
+              <a href="#catalogo" data-filter="Redes" class="text-abisal font-semibold hover:text-cian">
+                Ver kits →
+              </a>
+            </div>
+          </article>
+
+          <!-- Servicio 2 -->
+          <article class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-4">
+                <div class="w-11 h-11 rounded-xl bg-abisal text-cian flex items-center justify-center">
+                  <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" />
+                  </svg>
+                </div>
+                <span class="font-mono text-xs text-grafito bg-tecnico px-2.5 py-1 rounded-md border border-slate-200">
+                  SRV-ELE
+                </span>
+              </div>
+              <h3 class="font-heading font-bold text-xl text-abisal">Mantenimiento Eléctrico en Sitio</h3>
+              <p class="text-slate-600 text-sm mt-2 leading-relaxed">
+                Inspección de tableros, torqueo, balanceo de cargas, protecciones térmicas, mediciones y rotulado
+                normativo con informe de estado.
+              </p>
+            </div>
+            <div class="mt-5 pt-4 border-t border-slate-100 flex items-center justify-between text-xs font-mono text-slate-500">
+              <span>Actas y mediciones en campo</span>
+              <a href="#catalogo" data-filter="Eléctrico" class="text-abisal font-semibold hover:text-cian">
+                Ver partidas →
+              </a>
+            </div>
+          </article>
+
+          <!-- Servicio 3 -->
+          <article class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-4">
+                <div class="w-11 h-11 rounded-xl bg-abisal text-cian flex items-center justify-center">
+                  <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M3 21h18M5 21V7l7-4 7 4v14M9 10h6M9 14h6" />
+                  </svg>
+                </div>
+                <span class="font-mono text-xs text-grafito bg-tecnico px-2.5 py-1 rounded-md border border-slate-200">
+                  SRV-LIM
+                </span>
+              </div>
+              <h3 class="font-heading font-bold text-xl text-abisal">Limpieza Institucional y Edificios</h3>
+              <p class="text-slate-600 text-sm mt-2 leading-relaxed">
+                Cobertura recurrente o por evento para entidades públicas y edificios: áreas comunes, sanitarios,
+                vidrios, insumos sellados y control de asistencia.
+              </p>
+            </div>
+            <div class="mt-5 pt-4 border-t border-slate-100 flex items-center justify-between text-xs font-mono text-slate-500">
+              <span>Cronograma por turnos</span>
+              <button
+                type="button"
+                data-quick-add="Limpieza Institucional por m² (Entidades)"
+                class="text-abisal font-semibold hover:text-cian cursor-pointer"
+              >
+                Cotizar cobertura →
+              </button>
+            </div>
+          </article>
+
+          <!-- Servicio 4 -->
+          <article class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-4">
+                <div class="w-11 h-11 rounded-xl bg-abisal text-cian flex items-center justify-center">
+                  <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="12" r="3" />
+                    <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" />
+                  </svg>
+                </div>
+                <span class="font-mono text-xs text-grafito bg-tecnico px-2.5 py-1 rounded-md border border-slate-200">
+                  SRV-DOM
+                </span>
+              </div>
+              <h3 class="font-heading font-bold text-xl text-abisal">Automatización y Domótica</h3>
+              <p class="text-slate-600 text-sm mt-2 leading-relaxed">
+                Kits de control de iluminación, sensores de presencia, relés de carga en riel DIN y programación en
+                sitio con soporte continuo.
+              </p>
+            </div>
+            <div class="mt-5 pt-4 border-t border-slate-100 flex items-center justify-between text-xs font-mono text-slate-500">
+              <span>Instalación + escenas</span>
+              <a href="#catalogo" data-filter="Domótica" class="text-abisal font-semibold hover:text-cian">
+                Ver catálogo →
+              </a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- (4) Catálogo interactivo de Automatización, Domótica, Redes y Eléctrico -->
+    <section id="catalogo" class="py-16 lg:py-20 bg-white border-y border-slate-200">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+          <div>
+            <span class="font-mono text-xs text-cian uppercase tracking-widest bg-abisal text-white px-3 py-1 rounded-md">
+              Catálogo Técnico
+            </span>
+            <h2 class="font-heading font-bold text-2xl sm:text-4xl text-abisal mt-4">
+              Kits y partidas disponibles para cotización
+            </h2>
+            <p class="text-slate-600 mt-2 text-sm sm:text-base max-w-2xl">
+              Precios sujetos a levantamiento o partida (A cotizar). Agrega ítems al cajón lateral para armar tu
+              mensaje de WhatsApp.
+            </p>
+          </div>
+
+          <!-- Filtros y búsqueda -->
+          <div class="flex flex-col sm:flex-row gap-3">
+            <div class="inline-flex flex-wrap rounded-xl bg-tecnico p-1 border border-slate-200" role="tablist">
+              <button type="button" data-category="Todos" class="filter-btn px-3.5 py-2 rounded-lg text-xs font-mono font-semibold bg-abisal text-white cursor-pointer">
+                Todos
+              </button>
+              <button type="button" data-category="Domótica" class="filter-btn px-3.5 py-2 rounded-lg text-xs font-mono font-semibold text-grafito hover:text-abisal cursor-pointer">
+                Domótica
+              </button>
+              <button type="button" data-category="Redes" class="filter-btn px-3.5 py-2 rounded-lg text-xs font-mono font-semibold text-grafito hover:text-abisal cursor-pointer">
+                Redes
+              </button>
+              <button type="button" data-category="Eléctrico" class="filter-btn px-3.5 py-2 rounded-lg text-xs font-mono font-semibold text-grafito hover:text-abisal cursor-pointer">
+                Eléctrico
+              </button>
+            </div>
+
+            <input
+              id="catalog-search"
+              type="search"
+              placeholder="Buscar SKU, relé, rack..."
+              class="rounded-xl border border-slate-300 bg-tecnico px-4 py-2 text-sm text-abisal focus:outline-none focus:border-cian min-w-[210px]"
+            />
+          </div>
+        </div>
+
+        <div id="catalog-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+      </div>
+    </section>
+
+    <!-- (5) Sector Público y RUC -->
+    <section id="sector-publico" class="py-16 lg:py-20 bg-tecnico">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="rounded-2xl bg-abisal text-white p-8 lg:p-12 border border-white/10 grid lg:grid-cols-12 gap-8 items-center">
+          <div class="lg:col-span-7 space-y-4">
+            <span class="font-mono text-xs text-cian uppercase tracking-widest">
+              Preparación para Compras Públicas / RUC
+            </span>
+            <h2 class="font-heading font-bold text-2xl sm:text-3xl">
+              Estructura operativa pensada para auditoría y catalogación
+            </h2>
+            <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+              Aunque NEXUS opera sin tienda física abierta al público, cada servicio se respalda con documentación
+              técnica para facilitar procesos de contratación, órdenes de servicio y control de entidades.
+            </p>
+          </div>
+
+          <div class="lg:col-span-5 grid sm:grid-cols-2 gap-4">
+            <div class="rounded-xl bg-white/5 border border-white/10 p-4">
+              <div class="font-mono text-xs text-cian">01 · ACTAS Y ENTREGAS</div>
+              <p class="text-sm text-slate-200 mt-1.5">
+                Informes de recepción, registro fotográfico de avance y conformidad de obra.
+              </p>
+            </div>
+            <div class="rounded-xl bg-white/5 border border-white/10 p-4">
+              <div class="font-mono text-xs text-cian">02 · PROTOCOLOS</div>
+              <p class="text-sm text-slate-200 mt-1.5">
+                Inducción en sitio, EPP, bloqueo/etiquetado eléctrico y fichas de insumos.
+              </p>
+            </div>
+            <div class="rounded-xl bg-white/5 border border-white/10 p-4">
+              <div class="font-mono text-xs text-cian">03 · SIN LOCAL FÍSICO</div>
+              <p class="text-sm text-slate-200 mt-1.5">
+                Costos fijos optimizados; coordinación directa por WhatsApp y despacho en campo.
+              </p>
+            </div>
+            <div class="rounded-xl bg-white/5 border border-white/10 p-4">
+              <div class="font-mono text-xs text-cian">04 · ROTULADO</div>
+              <p class="text-sm text-slate-200 mt-1.5">
+                Identificación de circuitos, patch panels y zonas de limpieza para mantenimiento futuro.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- (6) Generador interactivo de enlace WhatsApp y resumen de portafolio -->
+    <section id="generador-whatsapp" class="py-16 lg:py-20 bg-white border-t border-slate-200">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-12 gap-8">
+        <div class="lg:col-span-6 space-y-5">
+          <div>
+            <span class="font-mono text-xs text-cian uppercase tracking-widest bg-abisal text-white px-3 py-1 rounded-md">
+              Portafolio y Enlaces
+            </span>
+            <h2 class="font-heading font-bold text-2xl sm:text-3xl text-abisal mt-4">
+              Generador de enlace WhatsApp y ficha compartible
+            </h2>
+            <p class="text-slate-600 text-sm mt-2">
+              Configura tu número de coordinación y nota de RUC/entidad para compartir tu portafolio en redes o enviar
+              cotizaciones formales.
+            </p>
+          </div>
+
+          <div class="grid sm:grid-cols-2 gap-4">
+            <div>
+              <label for="wa-phone" class="block text-xs font-mono text-grafito mb-1.5">
+                WhatsApp (con código de país)
+              </label>
+              <input
+                id="wa-phone"
+                type="tel"
+                value="593999999999"
+                class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-abisal focus:outline-none focus:border-cian"
+              />
+            </div>
+            <div>
+              <label for="wa-ruc-note" class="block text-xs font-mono text-grafito mb-1.5">
+                Nota de RUC / Entidad
+              </label>
+              <input
+                id="wa-ruc-note"
+                type="text"
+                value="RUC en catalogación · Sector Público y Privado"
+                class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-abisal focus:outline-none focus:border-cian"
+              />
+            </div>
+          </div>
+
+          <div class="flex flex-wrap gap-3">
+            <a
+              id="wa-generated-link"
+              href="https://wa.me/593999999999"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-abisal text-white font-semibold text-sm hover:bg-grafito transition-colors"
+            >
+              <span>Abrir enlace wa.me</span>
+            </a>
+            <button
+              id="copy-summary-btn"
+              type="button"
+              class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-tecnico border border-slate-300 text-abisal font-semibold text-sm hover:border-cian transition-colors cursor-pointer"
+            >
+              <span>Copiar resumen de portafolio</span>
+            </button>
+            <button
+              id="download-summary-btn"
+              type="button"
+              class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-cian text-abisal font-semibold text-sm hover:bg-sky-300 transition-colors cursor-pointer"
+            >
+              <span>Exportar .TXT</span>
+            </button>
+          </div>
+          <p id="feedback-msg" class="text-xs font-mono text-emerald-700 min-h-[18px]"></p>
+        </div>
+
+        <div class="lg:col-span-6">
+          <div class="rounded-2xl bg-abisal text-slate-200 p-6 border border-slate-800 h-full flex flex-col">
+            <div class="flex items-center justify-between border-b border-white/10 pb-3 mb-4">
+              <span class="font-mono text-xs text-cian">RESUMEN EXPORTABLE · PORTAFOLIO NEXUS</span>
+              <span class="font-mono text-[11px] text-slate-400">UTF-8</span>
+            </div>
+            <pre id="portfolio-summary-preview" class="font-mono text-xs leading-relaxed whitespace-pre-wrap text-slate-200 flex-1"></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="bg-abisal text-slate-400 py-8 border-t border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs">
+      <div class="flex items-center gap-2.5">
+        <span class="font-heading font-bold text-white">NEXUS</span>
+        <span>· Soluciones Tecnológicas y Servicios Generales</span>
+      </div>
+      <div class="font-mono">Operación en sitio · Sin local comercial · Cotizaciones por WhatsApp</div>
+    </div>
+  </footer>
+
+  <!-- Cajón lateral deslizable de cotización -->
+  <div id="drawer-backdrop" class="fixed inset-0 z-50 bg-abisal/70 opacity-0 pointer-events-none drawer-backdrop"></div>
+  <aside
+    id="quote-drawer"
+    aria-label="Cotización NEXUS"
+    class="fixed top-0 right-0 z-50 h-full w-full max-w-md bg-white text-abisal shadow-2xl translate-x-full drawer-panel flex flex-col"
+  >
+    <div class="px-6 py-5 bg-abisal text-white flex items-center justify-between">
+      <div>
+        <p class="font-mono text-[11px] text-cian uppercase">Lista de Cotización</p>
+        <h3 class="font-heading font-bold text-lg">Tu solicitud NEXUS</h3>
+      </div>
+      <button
+        id="close-drawer-btn"
+        type="button"
+        aria-label="Cerrar cajón"
+        class="w-9 h-9 rounded-lg bg-white/10 hover:bg-white/20 flex items-center justify-center cursor-pointer"
+      >
+        ✕
+      </button>
+    </div>
+
+    <div id="drawer-items" class="flex-1 overflow-y-auto p-6 space-y-3"></div>
+
+    <div class="p-6 border-t border-slate-200 bg-tecnico space-y-3">
+      <div class="flex items-center justify-between text-xs font-mono text-slate-600">
+        <span>Modalidad</span>
+        <span class="text-abisal font-semibold">A cotizar en sitio</span>
+      </div>
+      <button
+        id="send-drawer-whatsapp-btn"
+        type="button"
+        class="w-full py-3 rounded-xl bg-cian text-abisal font-semibold text-sm hover:bg-sky-300 transition-colors cursor-pointer"
+      >
+        Generar mensaje y abrir WhatsApp
+      </button>
+      <button
+        id="clear-drawer-btn"
+        type="button"
+        class="w-full py-2 rounded-xl text-xs font-mono text-slate-600 hover:text-abisal cursor-pointer"
+      >
+        Vaciar selección
+      </button>
+    </div>
+  </aside>
+
+  <script>
+    // Datos del catálogo técnico (sin imágenes rasterizadas)
+    const CATALOG = [
+      {
+        sku: 'NX-DOM-HUB01',
+        name: 'Kit Domótica Hub Central + Escenas',
+        category: 'Domótica',
+        priceLabel: 'A cotizar',
+        specs: 'Control local/remoto · Programación en sitio · Soporte WhatsApp',
+        summary: 'Núcleo de automatización para iluminación, horarios y rutinas en oficinas o residencias.',
+      },
+      {
+        sku: 'NX-DOM-REL04',
+        name: 'Módulo Relé de Carga 4 Canales (DIN)',
+        category: 'Domótica',
+        priceLabel: 'A cotizar',
+        specs: 'Montaje en riel DIN · Enclavamiento seguro · Etiquetado',
+        summary: 'Conmutación automatizada de circuitos de luminarias y extractores con respaldo manual.',
+      },
+      {
+        sku: 'NX-DOM-SEN02',
+        name: 'Sensor Multisensor Presencia y Lux',
+        category: 'Domótica',
+        priceLabel: 'A cotizar',
+        specs: 'Detección de movimiento · Medición lumínica · Techo/muro',
+        summary: 'Ideal para pasillos institucionales, salas de reuniones y áreas de tránsito.',
+      },
+      {
+        sku: 'NX-RED-CAT6A',
+        name: 'Partida Cableado Estructurado Cat6A',
+        category: 'Redes',
+        priceLabel: 'A cotizar',
+        specs: 'Certificación de punto · Rotulado normativo · Canalización',
+        summary: 'Tendido, remate en jack/patch panel y memoria técnica por puesto de trabajo.',
+      },
+      {
+        sku: 'NX-RED-RACK24',
+        name: 'Rack Mural + Patch Panel 24 Puertos',
+        category: 'Redes',
+        priceLabel: 'A cotizar',
+        specs: 'Orden de cables · Peines organizadores · Ventilación',
+        summary: 'Armado y saneamiento de gabinetes de comunicaciones para sedes y sucursales.',
+      },
+      {
+        sku: 'NX-ELE-TAB01',
+        name: 'Mantenimiento y Balanceo de Tablero',
+        category: 'Eléctrico',
+        priceLabel: 'A cotizar',
+        specs: 'Torqueo · Termografía/medición · Diagrama unifilar base',
+        summary: 'Revisión preventiva de breakers, barras, tierras y rotulado de circuitos en sitio.',
+      },
+    ];
+
+    // Estado de la aplicación
+    const state = {
+      category: 'Todos',
+      search: '',
+      quoteItems: [], // { sku, name, qty }
+    };
+
+    const catalogGrid = document.getElementById('catalog-grid');
+    const searchInput = document.getElementById('catalog-search');
+    const filterButtons = document.querySelectorAll('.filter-btn');
+    const badgeEl = document.getElementById('quote-count-badge');
+    const drawerItemsEl = document.getElementById('drawer-items');
+    const drawerEl = document.getElementById('quote-drawer');
+    const backdropEl = document.getElementById('drawer-backdrop');
+    const feedbackEl = document.getElementById('feedback-msg');
+
+    function showFeedback(msg) {
+      feedbackEl.textContent = msg;
+      clearTimeout(showFeedback._t);
+      showFeedback._t = setTimeout(() => {
+        feedbackEl.textContent = '';
+      }, 3200);
+    }
+
+    function openDrawer() {
+      backdropEl.classList.remove('opacity-0', 'pointer-events-none');
+      drawerEl.classList.remove('translate-x-full');
+    }
+
+    function closeDrawer() {
+      backdropEl.classList.add('opacity-0', 'pointer-events-none');
+      drawerEl.classList.add('translate-x-full');
+    }
+
+    function addToQuote(sku, name) {
+      const existing = state.quoteItems.find((i) => i.sku === sku);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        state.quoteItems.push({ sku, name, qty: 1 });
+      }
+      renderDrawer();
+      showFeedback(`Agregado a cotización: ${name}`);
+    }
+
+    function changeQty(sku, delta) {
+      const idx = state.quoteItems.findIndex((i) => i.sku === sku);
+      if (idx === -1) return;
+      state.quoteItems[idx].qty += delta;
+      if (state.quoteItems[idx].qty <= 0) {
+        state.quoteItems.splice(idx, 1);
+      }
+      renderDrawer();
+    }
+
+    function renderCatalog() {
+      const q = state.search.trim().toLowerCase();
+      const filtered = CATALOG.filter((item) => {
+        const matchCat = state.category === 'Todos' || item.category === state.category;
+        const matchText =
+          !q ||
+          item.name.toLowerCase().includes(q) ||
+          item.sku.toLowerCase().includes(q) ||
+          item.specs.toLowerCase().includes(q) ||
+          item.summary.toLowerCase().includes(q);
+        return matchCat && matchText;
+      });
+
+      if (filtered.length === 0) {
+        catalogGrid.innerHTML = `
+          <div class="col-span-full rounded-2xl border border-dashed border-slate-300 p-10 text-center text-slate-500 text-sm">
+            No se encontraron partidas con ese filtro. Prueba con "Todos" o limpia la búsqueda.
+          </div>
+        `;
+        return;
+      }
+
+      catalogGrid.innerHTML = filtered
+        .map(
+          (item) => `
+          <article class="rounded-2xl bg-tecnico border border-slate-200 p-6 flex flex-col justify-between hover:border-cian/60 transition-colors">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <span class="font-mono text-[11px] px-2.5 py-1 rounded-md bg-abisal text-cian uppercase">
+                  ${item.category}
+                </span>
+                <span class="font-mono text-xs text-slate-500">${item.sku}</span>
+              </div>
+              <h3 class="font-heading font-bold text-lg text-abisal">${item.name}</h3>
+              <p class="text-slate-600 text-sm mt-2 leading-relaxed">${item.summary}</p>
+              <p class="font-mono text-[11px] text-grafito bg-white border border-slate-200 rounded-lg px-3 py-2 mt-4">
+                ${item.specs}
+              </p>
+            </div>
+
+            <div class="mt-5 pt-4 border-t border-slate-200 flex items-center justify-between gap-3">
+              <span class="font-mono text-xs font-semibold text-abisal">${item.priceLabel}</span>
+              <button
+                type="button"
+                data-add-sku="${item.sku}"
+                data-add-name="${item.name}"
+                class="px-4 py-2 rounded-lg bg-abisal text-white text-xs font-semibold hover:bg-cian hover:text-abisal transition-colors cursor-pointer"
+              >
+                + Cotizar
+              </button>
+            </div>
+          </article>
+        `
+        )
+        .join('');
+    }
+
+    function renderDrawer() {
+      const totalQty = state.quoteItems.reduce((acc, i) => acc + i.qty, 0);
+      badgeEl.textContent = String(totalQty);
+
+      if (state.quoteItems.length === 0) {
+        drawerItemsEl.innerHTML = `
+          <div class="rounded-xl border border-dashed border-slate-300 p-6 text-center text-sm text-slate-500">
+            Aún no has agregado kits o partidas. Selecciona <strong>+ Cotizar</strong> en el catálogo.
+          </div>
+        `;
+        return;
+      }
+
+      drawerItemsEl.innerHTML = state.quoteItems
+        .map(
+          (item) => `
+          <div class="rounded-xl border border-slate-200 bg-tecnico p-4 flex items-center justify-between gap-3">
+            <div>
+              <div class="font-mono text-[11px] text-slate-500">${item.sku}</div>
+              <div class="font-semibold text-sm text-abisal">${item.name}</div>
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <button type="button" data-qty-sku="${item.sku}" data-delta="-1" class="w-7 h-7 rounded-md bg-white border border-slate-300 font-mono text-sm cursor-pointer">−</button>
+              <span class="font-mono text-xs w-6 text-center">${item.qty}</span>
+              <button type="button" data-qty-sku="${item.sku}" data-delta="1" class="w-7 h-7 rounded-md bg-white border border-slate-300 font-mono text-sm cursor-pointer">+</button>
+            </div>
+          </div>
+        `
+        )
+        .join('');
+    }
+
+    function buildWhatsAppMessage(extraLines = []) {
+      const rucNote = document.getElementById('wa-ruc-note').value.trim();
+      const lines = [
+        'Hola NEXUS, solicito cotización / coordinación en sitio:',
+        rucNote ? `Referencia: ${rucNote}` : null,
+        ...extraLines,
+      ];
+      if (state.quoteItems.length > 0) {
+        lines.push('Ítems seleccionados:');
+        state.quoteItems.forEach((i) => {
+          lines.push(`- [${i.sku}] ${i.name} x${i.qty}`);
+        });
+      }
+      return lines.filter(Boolean).join('\n');
+    }
+
+    function syncSummaryAndLink() {
+      const phone = document.getElementById('wa-phone').value.replace(/\D/g, '') || '593999999999';
+      const rucNote = document.getElementById('wa-ruc-note').value.trim() || 'RUC en catalogación';
+      const msg = buildWhatsAppMessage();
+      const waUrl = `https://wa.me/${phone}?text=${encodeURIComponent(msg)}`;
+
+      const linkEl = document.getElementById('wa-generated-link');
+      linkEl.href = waUrl;
+
+      const summary = [
+        'NEXUS — Soluciones Tecnológicas y Servicios Generales',
+        'Modalidad: Operación 100% en sitio · Sin local físico · Cotizaciones por WhatsApp',
+        `Estado RUC / Sector Público: ${rucNote}`,
+        'Servicios: Redes y Cableado Estructurado | Mantenimiento Eléctrico | Limpieza Institucional | Automatización y Domótica',
+        `Enlace directo WhatsApp: ${waUrl}`,
+      ].join('\n');
+
+      document.getElementById('portfolio-summary-preview').textContent = summary;
+      return { waUrl, summary };
+    }
+
+    // Eventos de filtros
+    filterButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        state.category = btn.dataset.category;
+        filterButtons.forEach((b) => {
+          b.className =
+            b === btn
+              ? 'filter-btn px-3.5 py-2 rounded-lg text-xs font-mono font-semibold bg-abisal text-white cursor-pointer'
+              : 'filter-btn px-3.5 py-2 rounded-lg text-xs font-mono font-semibold text-grafito hover:text-abisal cursor-pointer';
+        });
+        renderCatalog();
+      });
+    });
+
+    // Atajos de filtro desde tarjetas de servicio
+    document.querySelectorAll('[data-filter]').forEach((el) => {
+      el.addEventListener('click', () => {
+        const targetCat = el.dataset.filter;
+        const matchBtn = Array.from(filterButtons).find((b) => b.dataset.category === targetCat);
+        if (matchBtn) matchBtn.click();
+      });
+    });
+
+    // Cotización rápida desde tarjeta de limpieza
+    document.querySelectorAll('[data-quick-add]').forEach((el) => {
+      el.addEventListener('click', () => {
+        addToQuote('SRV-LIM-M2', el.dataset.quickAdd);
+        openDrawer();
+      });
+    });
+
+    searchInput.addEventListener('input', (e) => {
+      state.search = e.target.value;
+      renderCatalog();
+    });
+
+    catalogGrid.addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-add-sku]');
+      if (!btn) return;
+      addToQuote(btn.dataset.addSku, btn.dataset.addName);
+      openDrawer();
+    });
+
+    drawerItemsEl.addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-qty-sku]');
+      if (!btn) return;
+      changeQty(btn.dataset.qtySku, Number(btn.dataset.delta));
+    });
+
+    document.getElementById('open-drawer-btn').addEventListener('click', openDrawer);
+    document.getElementById('close-drawer-btn').addEventListener('click', closeDrawer);
+    backdropEl.addEventListener('click', closeDrawer);
+
+    document.getElementById('clear-drawer-btn').addEventListener('click', () => {
+      state.quoteItems = [];
+      renderDrawer();
+    });
+
+    document.getElementById('send-drawer-whatsapp-btn').addEventListener('click', () => {
+      const phone = document.getElementById('wa-phone').value.replace(/\D/g, '') || '593999999999';
+      const msg = buildWhatsAppMessage();
+      window.open(`https://wa.me/${phone}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener,noreferrer');
+    });
+
+    document.getElementById('quick-quote-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const service = document.getElementById('quick-service').value;
+      const entity = document.getElementById('quick-entity').value.trim();
+      const ruc = document.getElementById('quick-ruc').value.trim();
+      const notes = document.getElementById('quick-notes').value.trim();
+      const phone = document.getElementById('wa-phone').value.replace(/\D/g, '') || '593999999999';
+
+      const extra = [
+        `Servicio: ${service}`,
+        entity ? `Entidad/Cliente: ${entity}` : null,
+        ruc ? `RUC: ${ruc}` : null,
+        notes ? `Alcance/Ubicación: ${notes}` : null,
+      ].filter(Boolean);
+
+      const msg = buildWhatsAppMessage(extra);
+      window.open(`https://wa.me/${phone}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener,noreferrer');
+    });
+
+    ['wa-phone', 'wa-ruc-note'].forEach((id) => {
+      document.getElementById(id).addEventListener('input', syncSummaryAndLink);
+    });
+
+    async function copyText(text, label) {
+      try {
+        await navigator.clipboard.writeText(text);
+        showFeedback(`${label} copiado al portapapeles.`);
+      } catch {
+        showFeedback('No se pudo copiar automáticamente; usa el recuadro de resumen.');
+      }
+    }
+
+    document.getElementById('copy-portfolio-link-btn').addEventListener('click', () => {
+      const { summary } = syncSummaryAndLink();
+      copyText(summary, 'Resumen de portafolio');
+    });
+
+    document.getElementById('copy-summary-btn').addEventListener('click', () => {
+      const { summary } = syncSummaryAndLink();
+      copyText(summary, 'Resumen');
+    });
+
+    document.getElementById('download-summary-btn').addEventListener('click', () => {
+      const { summary } = syncSummaryAndLink();
+      const blob = new Blob([summary], { type: 'text/plain;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'NEXUS-Portafolio-Resumen.txt';
+      a.click();
+      URL.revokeObjectURL(url);
+      showFeedback('Archivo NEXUS-Portafolio-Resumen.txt descargado.');
+    });
+
+    // Inicialización
+    renderCatalog();
+    renderDrawer();
+    syncSummaryAndLink();
+  </script>
+</body>
+</html>
